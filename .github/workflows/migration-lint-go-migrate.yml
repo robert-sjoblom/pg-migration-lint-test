@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'go-migrate-app/**'
+      - '.github/workflows/migration-lint-go-migrate.yml'
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
-      - uses: robert-sjoblom/pg-migration-lint@v2.16.2
+      - uses: robert-sjoblom/pg-migration-lint@v3
         with:
           working-directory: go-migrate-app
           fail-on: major

@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'liquibase-app/**'
+      - '.github/workflows/migration-lint-liquibase.yml'
 
 permissions:
   contents: read
@@ -22,21 +23,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # pg-migration-lint's own release binary doesn't bundle the Liquibase
-      # bridge JAR; a Liquibase-strategy consumer fetches it separately and
-      # points `bridge_jar_path` (in pg-migration-lint.toml) at it.
-      - name: Download liquibase-bridge.jar
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p liquibase-app/tools
-          gh release download v2.16.2 \
-            --repo robert-sjoblom/pg-migration-lint \
-            --pattern liquibase-bridge.jar \
-            --dir liquibase-app/tools \
-            --clobber
-
-      - uses: robert-sjoblom/pg-migration-lint@v2.16.2
+      - uses: robert-sjoblom/pg-migration-lint@v3
         with:
           working-directory: liquibase-app
           fail-on: major
+          bridge: true

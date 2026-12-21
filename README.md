@@ -23,16 +23,14 @@ migration conventions it supports:
   what makes "only the new changeset's line is in the diff" a real
   routing problem, not a trivial one.
 
-Both Liquibase paths' workflows download `liquibase-bridge.jar` separately
-and point `bridge_jar_path` at it, since it isn't part of the action's own
-release bundle.
+The two Liquibase workflows set `bridge: true`, so the action installs
+`liquibase-bridge.jar` from the same release as the linter.
 
 All three start from a clean baseline (`users`, `orders`, `order_items`)
 with no lint findings.
 
-## Known limitation being tested around
+The workflows pin `@v3`. Each one also runs when its own workflow file
+changes.
 
-The action's PR-comment markers aren't scoped per invocation. A single PR
-touching more than one of these three paths would make each subsequent
-workflow's run delete the previous one's comments before posting its own.
-Until that's fixed, test each path in its own PR.
+One pull request can touch more than one of the three paths. Each job only
+touches its own comments.
