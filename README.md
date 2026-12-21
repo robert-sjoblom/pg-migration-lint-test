@@ -5,6 +5,8 @@ migration conventions it supports:
 
 - **`go-migrate-app/`** — plain SQL, `filename_lexicographic` strategy,
   go-migrate's `<timestamp>_<name>.up.sql`/`.down.sql` naming.
+- **`goose-app/`**: plain SQL, `goose` strategy. Each file holds the up and
+  the down migration, split by `-- +goose Up` and `-- +goose Down`.
 - **`liquibase-app/`** — Liquibase XML changelogs, `liquibase` strategy
   (`migrations.xml` master + included changelogs). Each included file
   here happens to hold a single changeset — not a convention, just the
@@ -26,11 +28,11 @@ migration conventions it supports:
 The two Liquibase workflows set `bridge: true`, so the action installs
 `liquibase-bridge.jar` from the same release as the linter.
 
-All three start from a clean baseline (`users`, `orders`, `order_items`)
+All four start from a clean baseline (`users`, `orders`, `order_items`)
 with no lint findings.
 
 The workflows pin `@v3`. Each one also runs when its own workflow file
 changes.
 
-One pull request can touch more than one of the three paths. Each job only
+One pull request can touch more than one of the four paths. Each job only
 touches its own comments.
