@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'liquibase-domain-app/**'
+      - '.github/workflows/migration-lint-liquibase-domain.yml'
 
 permissions:
   contents: read
@@ -22,18 +23,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Download liquibase-bridge.jar
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p liquibase-domain-app/tools
-          gh release download v2.16.2 \
-            --repo robert-sjoblom/pg-migration-lint \
-            --pattern liquibase-bridge.jar \
-            --dir liquibase-domain-app/tools \
-            --clobber
-
-      - uses: robert-sjoblom/pg-migration-lint@v2.16.2
+      - uses: robert-sjoblom/pg-migration-lint@v3
         with:
           working-directory: liquibase-domain-app
           fail-on: major
+          bridge: true
